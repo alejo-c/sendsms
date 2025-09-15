@@ -3,9 +3,39 @@ name = "sendsms"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "sendsms"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sendsms"
+path = "src/main.rs"
+
 [dependencies]
-dotenv = "0.15.0"
-dotenv_codegen = "0.15.0"
 reqwest = { version = "0.12.23", features = ["blocking"] }
 serde = { version = "1.0.223", features = ["derive"] }
 serde_json = "1.0.145"
+
+[dependencies.clap]
+version = "4.5.47"
+features = ["derive"]
+optional = true
+
+[dependencies.dotenv]
+version = "0.15.0"
+optional = true
+
+[dependencies.dotenv_codegen]
+version = "0.15.0"
+optional = true
+
+[features]
+default = []
+bin-deps = ["clap", "dotenv", "dotenv_codegen"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
